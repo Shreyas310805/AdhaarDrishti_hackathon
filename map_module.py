@@ -18,7 +18,7 @@ def render_map():
         "Vidisha": [23.5251, 77.8081]
     }
 
-    # 3. REALISTIC Addresses mapped to each city
+    # 3. Addresses mapped to each city
     real_addresses = {
         "Sehore": [
             "District Collectorate, Room 12, Sehore",
