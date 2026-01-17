@@ -12,3 +12,14 @@ def load_datasets():
         return df_enrol, df_demo, df_bio
     except FileNotFoundError:
         return None, None, None
+
+
+def render_search_page(df_enrol):
+    st.subheader("Search District or Pincode")
+    query = st.text_input("Enter District/Pincode", "")
+    if query:
+        if query.isdigit():
+            mask = df_enrol['pincode'].astype(str) == query
+        else:
+            mask = df_enrol['district'].str.contains(query, case=False, na=False)
+        st.dataframe(df_enrol[mask])
